@@ -1,5 +1,6 @@
 #include "Client.hpp"
 #include <iostream>
+#include <sys/socket.h>
 
 
 Client::Client() : fd(-1), buffer(""), nickname(""), username(""), is_registered(false), is_auth(false) {}
@@ -82,6 +83,10 @@ void Client::check_registration() {
 }
 
 void Client::reply(std::string msg) {
-    // exp: send(this->fd, msg.c_str(), msg.length(), 0);
-    std::cout << "[To FD " << fd << "] -> " << msg << std::endl;
+   
+    if (send(this->fd, msg.c_str(), msg.length(), 0) == -1) {
+        std::cerr << "Error: send() failed for FD " << fd << std::endl;
+    }
+
+    std::cout << "[To FD " << fd << "] -> " << msg; 
 }
