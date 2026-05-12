@@ -59,6 +59,19 @@ void Channel::remove_client(Client* client)
     }
 }
 
+void    Channel::remove_operator(Client* client)
+{
+     std::vector<Client*>::iterator it;
+    for (it = operators.begin(); it != operators.end(); ++it)
+    {
+        if (*it == client)
+        {
+            operators.erase(it);
+            break;
+        }
+    }
+}
+
 void Channel::add_operator(Client* client)
 {
     if (!is_operator(client)) {

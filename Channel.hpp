@@ -30,6 +30,7 @@ public:
     void        add_client(Client* client);
     void        remove_client(Client* client);
     void        add_operator(Client* client);
+    void        remove_operator(Client* client);
     bool        is_member(Client* client) const;
     bool        is_operator(Client* client) const;
     
