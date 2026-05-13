@@ -3,6 +3,7 @@
 
 #include <map>
 #include <string>
+#include <cstdlib>
 #include "Client.hpp"
 #include "Channel.hpp"
 #include "mssg.hpp"
@@ -23,12 +24,16 @@ public:
     void        on_client_connect(int fd);
     void        on_client_disconnect(int fd);
     void        process_input(int fd, std::string text);
+    Client* get_client(int fd) { return clients[fd]; }
 
     void        cmd_join(Client* client, mssg& msg);
     void        cmd_privmsg(Client* client, mssg& msg);
 
     void        cmd_part(Client* client, mssg& msg);
     void        cmd_kick(Client* client, mssg& msg);
+    void        cmd_invite(Client* client, mssg& msg);
+    void        cmd_topic(Client* client, mssg& msg);
+    void        cmd_mode(Client* client, mssg& msg);
 
 };
 

@@ -15,8 +15,15 @@ private:
     std::vector<Client*>    members;
     std::vector<Client*>    operators;
 
+    std::vector<Client*> invited_clients;
+
+    bool        mode_i;
+    bool        mode_t;
+    std::string password;
+    int         limit;
+
 public:
-    Channel();
+    Channel();      
     Channel(std::string ch_name);
     Channel(const Channel& src);
     Channel& operator=(const Channel& rhs);
@@ -35,6 +42,25 @@ public:
     bool        is_operator(Client* client) const;
     
     void        broadcast(std::string msg, Client* sender);
+
+
+    void add_invite(Client* client);
+    bool is_invited(Client* client) const;
+
+
+
+    void        set_mode_i(bool val);
+    void        set_mode_t(bool val);
+    void        set_password(std::string pass);
+    void        set_limit(int l);
+
+    std::string get_modes() const;
+    std::string get_password() const;
+    int         get_limit() const;
+    bool        is_invite_only() const;
+
+    bool        is_topic_restricted() const;
+    const       std::vector<Client*>& get_members() const;
 };
 
 #endif
