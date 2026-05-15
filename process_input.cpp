@@ -75,6 +75,12 @@ void Core::process_input(int fd, std::string text)
         cmd_part(client, parsed);
     else if (parsed.cmd == "KICK")
         cmd_kick(client, parsed);
+    else if (parsed.cmd == "INVITE")
+        cmd_invite(client, parsed);
+    else if (parsed.cmd == "TOPIC")
+        cmd_topic(client, parsed);
+    else if (parsed.cmd == "MODE")
+        cmd_mode(client, parsed);
     else if (!parsed.cmd.empty())
         client->reply("421 " + client->get_nickname() + " " + parsed.cmd + " :Unknown command\r\n");
 }

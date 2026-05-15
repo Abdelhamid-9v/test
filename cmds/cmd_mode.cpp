@@ -19,13 +19,15 @@ void Core::cmd_mode(Client* client, mssg& msg)
 
     if (it != channels.end())
     {
-        if (msg.args.size() == 1)
+        if (msg.args.size() == 1)//read mode in this chanel
         {
             std::string current_modes = it->second->get_modes();
             client->reply("324 " + client->get_nickname() + " " + target_channel + " " + current_modes + "\r\n");
             return ;
         }
 
+        //set mode!!!!!!!!!!1
+        
         if (!it->second->is_operator(client))
         {
             client->reply("482 " + client->get_nickname() + " " + target_channel + " :You're not channel operator\r\n");

@@ -55,7 +55,7 @@ void Core::cmd_join(Client* client, mssg& msg) {
                 }
             }
 
-            if (channel->get_limit() != -1 && (int)channel->get_members().size() >= channel->get_limit())
+            if (channel->get_limit() != -1 && static_cast<int>(channel->get_members().size()) >= channel->get_limit())
             {
                 client->reply("471 " + client->get_nickname() + " " + chan_name + " :Cannot join channel (+l)\r\n");
                 continue;
@@ -67,6 +67,8 @@ void Core::cmd_join(Client* client, mssg& msg) {
         std::string join_msg = ":" + client->get_nickname() + " JOIN :" + chan_name + "\r\n";
         channel->broadcast(join_msg, NULL);
 
+
+        //chanel list numbers !!!!!!!!!!11
         std::string names_list = "";
         const std::vector<Client*>& members = channel->get_members();
         

@@ -4,6 +4,7 @@
 // Exemple 1 (Bla reason):  "KICK #1337 omar\r\n"
 // Exemple 2 (B reason):    "KICK #1337 omar :Zrebti w khsserti l'hdra\r\n"
 
+
 void Core::cmd_kick(Client* client, mssg& msg)
 {
     if (msg.args.size() < 2)
@@ -13,7 +14,8 @@ void Core::cmd_kick(Client* client, mssg& msg)
     }
 
     std::string target_channel = msg.args[0];
-    std::string target_nickname = msg.args[1];
+    std::vector<std::string> targets = split(msg.args[1], ',');
+    
     std::string reason = "kicked by admin :)";
     if (msg.args.size() > 2)
         reason = msg.args[2];
@@ -26,42 +28,46 @@ void Core::cmd_kick(Client* client, mssg& msg)
         {
             if(it->second->is_operator(client))
             {
-                Client* target_client = NULL;
-                std::map<int, Client*>::iterator it_c;
-                for (it_c = clients.begin(); it_c != clients.end(); ++it_c)
+                for (size_t i = 0; i < targets.size(); ++i)
                 {
-                    if (it_c->second->get_nickname() == target_nickname)
+                    std::string target_nickname = targets[i];
+                    Client* target_client = NULL;
+                    std::map<int, Client*>::iterator it_c;
+                    for (it_c = clients.begin(); it_c != clients.end(); ++it_c)
                     {
-                        target_client = it_c->second;
-                        break;
+                        if (it_c->second->get_nickname() == target_nickname)
+                        {
+                            target_client = it_c->second;
+                            break;
+                        }
                     }
-                }
 
-                if (!target_client)
-                {
-                    client->reply("401 " + client->get_nickname() + " " + target_nickname + " :No such nick/channel\r\n");
-                    return ;
-                }
-
-                if (it->second->is_member(target_client))
-                {
-                    std::string kick_msg = ":" + client->get_nickname() + " KICK " + target_channel + " " + target_nickname + " :" + reason + "\r\n";
-
-                    it->second->broadcast(kick_msg, NULL);
-
-                    it->second->remove_client(target_client);
-                    if (it->second->is_operator(target_client))
-                        it->second->remove_operator(target_client);
-                    
-                    if (it->second->get_members().empty())
+                    if (target_client == NULL)
                     {
-                        delete it->second;
-                        channels.erase(it);
+                        client->reply("401 " + client->get_nickname() + " " + target_nickname + " :No such nick/channel\r\n");
+                        continue;
                     }
-                }
-                else
-                {
-                    client->reply("441 " + client->get_nickname() + " " + target_nickname + " " + target_channel + " :They aren't on that channel\r\n");
+
+                    if (it->second->is_member(target_client))
+                    {
+                        std::string kick_msg = ":" + client->get_nickname() + " KICK " + target_channel + " " + target_nickname + " :" + reason + "\r\n";
+                        it->second->broadcast(kick_msg, NULL);
+
+                        it->second->remove_client(target_client);
+                        if (it->second->is_operator(target_client))
+                            it->second->remove_operator(target_client);
+                        
+                        if (it->second->get_members().empty())
+                        {
+                            delete it->second;
+                            channels.erase(it);
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        client->reply("441 " + client->get_nickname() + " " + target_nickname + " " + target_channel + " :They aren't on that channel\r\n");
+                    }
                 }
             }
             else
@@ -73,7 +79,8 @@ void Core::cmd_kick(Client* client, mssg& msg)
         {
             client->reply("442 " + client->get_nickname() + " " + target_channel + " :You're not on that channel\r\n");
         }
-    } else
+    } 
+    else
     {
         client->reply("403 " + client->get_nickname() + " " + target_channel + " :No such channel\r\n");
     }
