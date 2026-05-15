@@ -29,6 +29,10 @@ Core::~Core() {
     channels.clear();
 }
 
+Client* Core::get_client(int fd) 
+{
+    return clients[fd];
+}
 
 void Core::on_client_connect(int fd) {
     Client* new_client = new Client(fd);
@@ -36,16 +40,27 @@ void Core::on_client_connect(int fd) {
     std::cout << "[Core] Client connected on FD: " << fd << std::endl;
 }
 
-void Core::on_client_disconnect(int fd) {
+void Core::on_client_disconnect(int fd)
+{
     std::map<int, Client*>::iterator it = clients.find(fd);
     
     if (it != clients.end()) {
         Client* client_to_remove = it->second;
 
-        std::map<std::string, Channel*>::iterator chan_it;
-        for (chan_it = channels.begin(); chan_it != channels.end(); ++chan_it)
+        std::map<std::string, Channel*>::iterator chan_it = channels.begin();
+        while (chan_it != channels.end())
         {
             chan_it->second->remove_client(client_to_remove);
+            if (chan_it->second->is_operator(client_to_remove))
+                chan_it->second->remove_operator(client_to_remove);
+
+            if (chan_it->second->get_members().empty())
+            {
+                delete chan_it->second;
+                channels.erase(chan_it++);
+            }
+            else
+                ++chan_it;
         }
 
         delete client_to_remove;
@@ -55,9 +70,24 @@ void Core::on_client_disconnect(int fd) {
     }
 }
 
-
-
-
-
-
-
+std::vector<std::string> Core::split(const std::string& s, char delimiter)
+{
+    std::vector<std::string> tokens;
+    std::string token = "";
+    for (size_t i = 0; i < s.length(); ++i)
+    {
+        if (s[i] == delimiter)
+        {
+            if (!token.empty())
+                tokens.push_back(token);
+            token.clear();
+        }
+        else
+        {
+            token += s[i];
+        }
+    }
+    if (!token.empty())
+        tokens.push_back(token);
+    return tokens;
+}

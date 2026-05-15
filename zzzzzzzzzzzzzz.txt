@@ -1,0 +1,81 @@
+1. JOIN (Dkhoul l'Channel)
+
+Vidour 1: Wach 3tani s'miyt l'channel? (461).
+
+Logic: Kan-qelbou 3la l'channel f l'Server:
+
+Ila makaynch: Kan-creyiweh mn ziro, kan-lo7o fih l'Client, w kan-rdouh Operator (Admin).
+
+Ila kayn: Kan-bdaw l'Checks dyal l'Modes:
+
+Wach fih +i? Ila ah, wach had khayna m-3roud (invited)? (473).
+
+Wach fih +k? Ila ah, wach l'password li sift s7i7? (475).
+
+Wach fih +l? Ila ah, wach l'channel 3mer? (471).
+
+Tanfid: Kan-zidouh f members w kan-diro Broadcast l'msg dyal JOIN l'kolchi f l'bit.
+
+2. PRIVMSG (Sift Message)
+
+Vidour 1: Wach 3tani target w text? (412).
+
+Logic: Kan-qelbou 3la l'Channel f l'map dyalna.
+
+Tanfid: Ila lqinah, kan-diro Broadcast l'dak l'msg l'ga3 nas li f l'channel (mn ghir l'mrsil). Ila malqinahch (401).
+
+3. PART (L'Khorouj mn Channel)
+
+Vidour 1: Wach 3tani s'miyt l'channel? (461).
+
+Vidour 2: Wach l'channel kayn aslan? (403).
+
+Vidour 3: Wach had khayna aslan daxel l had l'channel? (442).
+
+Tanfid: Kan-siftou l'Broadcast dyal PART b reason, 3ad kan-ms7ouh mn members w mn operators (ila kan admin).
+
+4. KICK (Jri 3la chi wa7d)
+
+Vidour 1: Wach 3tani l'channel w target? (461).
+
+Vidour 2 & 3: Wach l'channel kayn? (403) Wach Moul ddar (kicker) f l'channel? (442).
+
+Vidour 4: Wach Moul ddar Operator? (482).
+
+Vidour 5: Wach Target kayn f l'Server? (401) Wach Target daxel l'Channel? (441).
+
+Tanfid: Broadcast l'KICK, w kan-ms7ou l'Mderoub mn members w operators.
+
+5. INVITE (3red 3la chi wa7d)
+
+Vidour 1: Wach 3tani Target w Channel? (461).
+
+Vidour 2: Wach Target kayn f l'Server? (401).
+
+Vidour 3 & 4: Wach l'channel kayn? (403) Wach Moul ddar f l'channel? (442).
+
+Vidour 5: Wach Moul ddar Operator? (482).
+
+Vidour 6: Wach Target mach aslan f l'channel? (443).
+
+Tanfid: Kan-zidouh f invited_clients, kan-siftou 341 l'Moul ddar, w msg dyal INVITE l'Target.
+
+6. TOPIC (Mawdou3 L'bit)
+
+Vidour 1: Wach 3tani l'channel? (461).
+
+Vidour 2 & 3: Wach channel kayn? (403) Wach Client daxel lih? (442).
+
+Logic (Qraya): Ila 3ta ghir channel, kan-rdou lih 331 (ila khawi) awla 332 (ila fih topic).
+
+Logic (Tbdil): Ila 3ta topic jdid, kan-checkiw: Wach l'bit fih +t w khayna machi Operator? (482). Ila kolchi nadi, kan-bdlouh w n-diro Broadcast.
+
+7. MODE (Paramètres dyal l'bit)
+
+Vidour 1: Wach 3tani l'channel? (461). Wach channel kayn? (403).
+
+Logic (Qraya): Ila 3ta ghir l'channel, kan-siftou lih l'modes li mfa3lin b 324.
+
+Logic (Tbdil): Kan-checkiw wach Operator (482). Kan-dwezou Loop 3la l'string (+ awla -).
+
+Tanfid: i w t (booleans), k, l, o (kay-hezou arguments). F l'lakher kan-diro Broadcast l'modes li t-bedlou.

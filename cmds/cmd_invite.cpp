@@ -1,7 +1,7 @@
 #include "../Core.hpp"
 
 
-
+// Exemple (Wa7d li kayn):  "INVITE ali #1337\r\n"
 
 void Core::cmd_invite(Client* client, mssg& msg)
 {
@@ -34,12 +34,15 @@ void Core::cmd_invite(Client* client, mssg& msg)
     {
         if(it->second->is_member(client))
         {
-            if(it->second->is_operator(client))
+            bool can_invite = true;
+            
+            if (it->second->is_invite_only() && !it->second->is_operator(client))
+                can_invite = false;
+
+            if(can_invite)
             {
                 if(it->second->is_member(target_client))
-                {
                     client->reply("443 " + client->get_nickname() + " " + target_nickname + " " + target_channel + " :is already on channel\r\n");
-                }
                 else
                 {
                     it->second->add_invite(target_client);

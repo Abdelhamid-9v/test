@@ -1,6 +1,11 @@
 #include "../Core.hpp"
 
 
+// Exemple 1 (Chouf modes): "MODE #1337\r\n"
+// Exemple 2 (Zid mode):    "MODE #1337 +i\r\n"
+// Exemple 3 (7iyd mode):   "MODE #1337 -m\r\n"
+// Exemple 4 (Combo args):  "MODE #1337 +ok-l ali my_password\r\n"
+
 void Core::cmd_mode(Client* client, mssg& msg)
 {
     if (msg.args.empty())
@@ -97,10 +102,9 @@ void Core::cmd_mode(Client* client, mssg& msg)
                     std::string target_nick = msg.args[arg_idx];
                     arg_idx++;
 
-                    // Jbed l'Pointer dyal l'Mderoub
                     Client* target_client = NULL;
                     std::map<int, Client*>::iterator it_c;
-                    for (it_c = clients.begin(); it_c != clients.end(); ++it_c)
+                    for (it_c = clients.begin(); it_c != clients.end(); it_c++)
                     {
                         if (it_c->second->get_nickname() == target_nick)
                         {

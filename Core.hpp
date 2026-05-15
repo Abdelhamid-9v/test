@@ -13,7 +13,9 @@ private:
     std::map<int, Client*>          clients;
     std::map<std::string, Channel*> channels;
 
-    mssg        parse_msg(std::string line);
+
+    std::vector<std::string>    split(const std::string& s, char delimiter);
+    mssg                        parse_msg(std::string line);
 
 public:
     Core();
@@ -24,7 +26,7 @@ public:
     void        on_client_connect(int fd);
     void        on_client_disconnect(int fd);
     void        process_input(int fd, std::string text);
-    Client* get_client(int fd) { return clients[fd]; }
+    Client*     get_client(int fd);
 
     void        cmd_join(Client* client, mssg& msg);
     void        cmd_privmsg(Client* client, mssg& msg);

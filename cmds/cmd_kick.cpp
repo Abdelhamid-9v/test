@@ -1,5 +1,9 @@
 #include "../Core.hpp"
 
+
+// Exemple 1 (Bla reason):  "KICK #1337 omar\r\n"
+// Exemple 2 (B reason):    "KICK #1337 omar :Zrebti w khsserti l'hdra\r\n"
+
 void Core::cmd_kick(Client* client, mssg& msg)
 {
     if (msg.args.size() < 2)
@@ -16,7 +20,7 @@ void Core::cmd_kick(Client* client, mssg& msg)
     
     std::map<std::string, Channel*>::iterator it = channels.find(target_channel);
 
-     if (it != channels.end())
+    if (it != channels.end())
     {
         if(it->second->is_member(client))
         {
@@ -33,7 +37,7 @@ void Core::cmd_kick(Client* client, mssg& msg)
                     }
                 }
 
-                if (target_client == NULL)
+                if (!target_client)
                 {
                     client->reply("401 " + client->get_nickname() + " " + target_nickname + " :No such nick/channel\r\n");
                     return ;
@@ -48,6 +52,12 @@ void Core::cmd_kick(Client* client, mssg& msg)
                     it->second->remove_client(target_client);
                     if (it->second->is_operator(target_client))
                         it->second->remove_operator(target_client);
+                    
+                    if (it->second->get_members().empty())
+                    {
+                        delete it->second;
+                        channels.erase(it);
+                    }
                 }
                 else
                 {
